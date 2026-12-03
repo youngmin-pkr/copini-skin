@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브릭 워시 립 틴트 | COPINI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  /* ===== 색상 : 여기만 바꾸면 전체 적용 ===== */
+  --main:#2b2220;      /* 메인색: 글자·푸터 */
+  --sub:#f1dfd9;       /* 서브색: 연한 면 */
+  --point:#a4474f;     /* 포인트색: 버튼·가격·배지·링크호버 */
+  --bg:#fbf8f5;        /* 배경색 */
+  --surface:#ffffff;
+  --muted:#8a7c77;
+  --line:#e8ddd8;
+  /* ===== 간격 ===== */
+  --section-space:120px;  /* 섹션별 간격 */
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:40px; --space-xl:64px;
+  --gutter:32px;          /* 좌우 여백 */
+  --container:1500px;
+  /* ===== 글자 크기(계층) ===== */
+  --fs-hero:64px; --fs-h1:44px; --fs-h2:36px; --fs-h3:22px; --fs-body:15px; --fs-small:13px; --fs-tiny:11px;
+  /* ===== 두께 ===== */
+  --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-bold:700;
+  /* ===== 모서리 ===== */
+  --radius:8px;
+  --font-ko:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;
+  --font-en:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--main);font:var(--fw-regular) var(--fs-body)/1.65 var(--font-ko);word-break:keep-all}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--point)}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.container{max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+.en{font-family:var(--font-en)}
+.blind{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* header */
+.topbar{background:var(--point);color:#fff;text-align:center;font-size:var(--fs-small);padding:var(--space-xs)}
+.header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.header .container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:var(--space-sm)}
+.logo{grid-column:2;font:var(--fw-medium) 34px/1 var(--font-en);letter-spacing:.2em;padding-left:.2em}
+.gnb{grid-column:1;grid-row:1;display:flex;gap:var(--space-md);font:var(--fw-medium) var(--fs-small) var(--font-ko);letter-spacing:.06em;white-space:nowrap}
+.util{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:var(--space-md);align-items:center;font-size:var(--fs-small)}
+.util i{font-size:17px}
+.menu-btn{display:none;background:none;border:0;font-size:20px;justify-self:start}
+/* footer */
+.footer{background:var(--main);color:#cfc3be;margin-top:var(--section-space);padding:var(--space-xl) 0 var(--space-lg);font-size:var(--fs-small)}
+.footer a:hover{color:#fff}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:var(--space-lg);padding-bottom:var(--space-lg);border-bottom:1px solid rgba(255,255,255,.14)}
+.footer h4{color:#fff;font-weight:var(--fw-medium);margin-bottom:var(--space-sm);letter-spacing:.08em}
+.footer .logo{display:block;color:#fff;margin-bottom:var(--space-sm)}
+.footer .tel{font:var(--fw-medium) var(--fs-h2) var(--font-en);color:#fff}
+.f-bottom{padding-top:var(--space-md);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm)}
+.sns{display:flex;gap:var(--space-md);font-size:18px}
+/* common */
+.section{margin-top:var(--section-space)}
+.sec-head{text-align:center;margin-bottom:var(--space-lg)}
+.sec-head h2{font:var(--fw-medium) var(--fs-h2)/1.2 var(--font-en)}
+.sec-head p{color:var(--muted);font-size:var(--fs-small);margin-top:var(--space-xs)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--space-lg);border:1px solid var(--main);border-radius:var(--radius);background:transparent;font-weight:var(--fw-medium);transition:.25s}
+.btn:hover{border-color:var(--point);color:var(--point)}
+.btn-point{background:var(--point);border-color:var(--point);color:#fff}
+.btn-point:hover{color:#fff;filter:brightness(.9)}
+.btn-sm{min-height:36px;padding:0 var(--space-sm);font-size:var(--fs-small)}
+.more{text-align:center;margin-top:var(--space-lg)}
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl) var(--space-md)}
+.item a{display:block}
+.thumb{display:block;position:relative;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:var(--sub)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item a:hover img{transform:scale(1.04)}
+.badges{position:absolute;left:12px;top:12px;display:flex;gap:4px}
+.badge{font-style:normal;font-size:var(--fs-tiny);font-weight:var(--fw-bold);padding:2px 8px;border-radius:var(--radius)}
+.badge.new{background:var(--surface);color:var(--point)}
+.badge.sale{background:var(--point);color:#fff}
+.cat{display:block;margin-top:var(--space-sm);font-size:var(--fs-tiny);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:var(--fw-medium);margin:4px 0}
+.price b{color:var(--point);font-weight:var(--fw-bold);margin-right:var(--space-xs)}
+.price del{color:var(--muted);font-size:var(--fs-small)}
+/* sub page */
+.page{padding-top:var(--space-xl)}
+.page-title{text-align:center;font:var(--fw-medium) var(--fs-h1)/1.2 var(--font-en);margin-bottom:var(--space-sm)}
+.crumb{text-align:center;color:var(--muted);font-size:var(--fs-small);margin-bottom:var(--space-lg)}
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--main);background:var(--surface)}
+.tbl th,.tbl td{padding:var(--space-sm) var(--space-xs);border-bottom:1px solid var(--line);text-align:center}
+.tbl th{font-weight:var(--fw-medium);font-size:var(--fs-small);background:var(--sub)}
+.tbl td.left{text-align:left}
+.field{width:100%;height:50px;padding:0 var(--space-sm);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+textarea.field{height:260px;padding:var(--space-sm);resize:vertical}
+.paging{display:flex;justify-content:center;gap:var(--space-xs);margin-top:var(--space-xl)}
+.paging a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--radius)}
+.paging a.on{background:var(--point);border-color:var(--point);color:#fff}
+/* motion */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1100px){
+  :root{--section-space:80px;--fs-hero:44px;--fs-h1:34px;--fs-h2:30px;--gutter:20px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .menu-btn{display:block;grid-column:1;grid-row:1}
+  .gnb{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:var(--space-md);border-bottom:1px solid var(--line)}
+  .gnb.open{display:flex}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  :root{--section-space:60px;--fs-hero:30px;--fs-h1:28px;--fs-h2:26px;--fs-body:14px;--gutter:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) 10px}
+  .header .container{height:64px}
+  .logo{font-size:25px}
+  .util{gap:var(--space-sm)}
+  .util .hide-m{display:none}
+}
+
+.p-top{display:grid;grid-template-columns:minmax(0,600px) minmax(0,560px);justify-content:center;gap:var(--space-xl)}
+.p-img{width:100%;border-radius:var(--radius)}
+.p-info h2{font:var(--fw-medium) var(--fs-h1)/1.15 var(--font-en)}
+.p-info .ko{font-size:var(--fs-h3);font-weight:var(--fw-medium)}
+.p-info .desc{color:var(--muted);margin:var(--space-sm) 0}
+.p-price{padding:var(--space-md) 0;border-block:1px solid var(--line)}
+.p-price b{font-size:var(--fs-h2);color:var(--point);margin-right:var(--space-sm)}
+.p-price del{color:var(--muted)}
+.p-info dl{display:grid;grid-template-columns:100px 1fr;gap:var(--space-sm);margin:var(--space-md) 0;align-items:center}
+.p-info dt{color:var(--muted);font-size:var(--fs-small)}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.qty button,.qty input{width:42px;height:40px;border:0;background:none;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:center;padding:var(--space-md) 0;border-top:1px solid var(--main)}
+.total b{font-size:var(--fs-h3);color:var(--point)}
+.buy{display:grid;grid-template-columns:1fr 1fr 56px;gap:var(--space-xs)}
+.buy .btn{padding:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--section-space);border-bottom:1px solid var(--main)}
+.tabs button{height:56px;border:0;background:var(--sub);font-weight:var(--fw-medium)}
+.tabs button.on{background:var(--main);color:#fff;border-radius:var(--radius) var(--radius) 0 0}
+.panel{display:none;padding-top:var(--space-lg)}
+.panel.on{display:block}
+.detail-img{width:800px;margin:0 auto;border-radius:var(--radius)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);gap:var(--space-sm)}
+.score{font-size:var(--fs-h3);color:var(--point)}
+.review{border-top:1px solid var(--line);padding:var(--space-md) 0;display:flex;justify-content:space-between;gap:var(--space-md)}
+.review .stars{color:var(--point)}
+.review small{color:var(--muted)}
+.review img{width:96px;height:96px;border-radius:var(--radius);object-fit:cover;flex:none}
+details{border-bottom:1px solid var(--line);padding:var(--space-sm) 0}
+summary{cursor:pointer}
+details p{background:var(--sub);border-radius:var(--radius);padding:var(--space-sm);margin-top:var(--space-sm)}
+.related{margin-top:var(--section-space)}
+@media (max-width:900px){.p-top{grid-template-columns:minmax(0,600px)}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<div class="topbar">신규 회원 가입 혜택 · 5만원 이상 구매 시 무료배송</div>
+<header class="header">
+  <div class="container">
+    <button class="menu-btn" type="button" aria-label="메뉴 열기"><i class="fa-solid fa-bars"></i></button>
+    <nav class="gnb">
+      <a href="products.html">SHOP ALL</a>
+      <a href="products-lip.html">LIP</a>
+      <a href="products-face.html">FACE</a>
+      <a href="products-cheek.html">CHEEK</a>
+      <a href="products-eye.html">EYE</a>
+      <a href="notice.html">COMMUNITY</a>
+    </nav>
+    <a class="logo" href="index.html">COPINI</a>
+    <div class="util">
+      <a class="hide-m" href="login.html">LOGIN</a>
+      <a class="hide-m" href="signup.html">JOIN</a>
+      <a href="login.html" aria-label="마이페이지"><i class="fa-regular fa-user"></i></a>
+      <a href="cart.html" aria-label="장바구니"><i class="fa-solid fa-bag-shopping"></i></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container page">
+    <h1 class="page-title">Product</h1>
+    <p class="crumb">HOME &gt; LIP &gt; 브릭 워시 립 틴트</p>
+    <div class="p-top">
+      <div><img class="p-img" src="images/02-products/item-02.jpg" alt="브릭 워시 립 틴트" width="600" height="600"></div>
+      <div class="p-info">
+        <h2>Brick Wash</h2>
+        <p class="ko">브릭 워시 립 틴트</p>
+        <p class="desc">맑은 벽돌색 레드가 얇게 겹쳐지는 리퀴드 컬러예요.</p>
+        <p class="p-price"><b>19,000원</b></p>
+        <dl>
+          <dt>배송비</dt><dd>3,000원 (5만원 이상 무료)</dd>
+          <dt><label for="opt">옵션</label></dt><dd><select class="field" id="opt"><option>Brick Red</option></select></dd>
+          <dt>수량</dt><dd><span class="qty"><button type="button" data-step="-1" aria-label="수량 감소">−</button><input value="1" readonly aria-label="수량"><button type="button" data-step="1" aria-label="수량 증가">+</button></span></dd>
+        </dl>
+        <div class="total"><span>총 상품금액</span><b data-unit="19000">19,000원</b></div>
+        <div class="buy"><button type="button" class="btn">장바구니</button><button type="button" class="btn btn-point">바로 구매하기</button><button type="button" class="btn" aria-label="관심상품"><i class="fa-regular fa-heart"></i></button></div>
+      </div>
+    </div>
+
+    <div class="tabs"><button type="button" class="on">상세정보</button><button type="button">리뷰 (3)</button><button type="button">문의 (3)</button></div>
+    <div class="panel on">
+      <img class="detail-img" src="images/03-detail/detail-02.jpg" alt="브릭 워시 립 틴트 상세설명. 맑은 벽돌색 레드가 얇게 겹쳐지는 리퀴드 컬러예요." width="800" height="3000" loading="lazy">
+    </div>
+    <div class="panel">
+      <div class="panel-head"><p class="score">★ 4.7 <small>/ 5 (예시 데이터)</small></p><a class="btn btn-sm" href="board-write.html">리뷰 쓰기</a></div>
+      <div class="review"><div><p class="stars">★★★★★</p><p>[예시] Brick Red 색감이 화면과 비슷하고 매일 쓰기 좋아요.</p><small>sam*** · 2026.11.28</small></div><img src="images/02-products/item-02.jpg" alt="리뷰 첨부 사진 예시"></div>
+      <div class="review"><div><p class="stars">★★★★★</p><p>[예시] 가볍게 발리고 패키지가 깔끔해서 마음에 들어요.</p><small>tes*** · 2026.11.20</small></div></div>
+      <div class="review"><div><p class="stars">★★★★☆</p><p>[예시] 처음에는 양 조절을 조금씩 하는 게 좋았어요.</p><small>dem*** · 2026.11.12</small></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><p>상품에 대해 궁금한 점을 남겨주세요.</p><a class="btn btn-sm" href="board-write.html">문의하기</a></div>
+      <details><summary>[답변완료] 색상이 궁금합니다. · sam***</summary><p>[예시 답변] 옵션 색상은 Brick Red입니다.</p></details>
+      <details><summary>[답변완료] 배송은 얼마나 걸리나요? · tes***</summary><p>[예시 답변] 결제 확인 후 영업일 기준 2~3일 정도 소요됩니다.</p></details>
+      <details><summary><i class="fa-solid fa-lock"></i> [답변대기] 비밀글입니다. · dem***</summary><p>작성자만 확인할 수 있습니다.</p></details>
+    </div>
+
+    <section class="related reveal">
+      <div class="sec-head"><h2>You may also like</h2></div>
+      <ul class="grid">
+        <li class="item">
+          <a href="product-01.html">
+            <span class="thumb"><img src="images/02-products/item-01.jpg" alt="로즈 베일 립스틱" width="600" height="600" loading="lazy"><span class="badges"><em class="badge sale">14%</em></span></span>
+            <span class="cat">LIP · Dusty Rose</span>
+            <strong class="name">Rose Veil<br>로즈 베일 립스틱</strong>
+            <span class="price"><b>24,000원</b><del>28,000원</del></span>
+          </a>
+        </li>
+        <li class="item">
+          <a href="product-03.html">
+            <span class="thumb"><img src="images/02-products/item-03.jpg" alt="피치 듀 립 오일" width="600" height="600" loading="lazy"><span class="badges"><em class="badge new">NEW</em><em class="badge sale">18%</em></span></span>
+            <span class="cat">LIP · Clear Peach</span>
+            <strong class="name">Peach Dew<br>피치 듀 립 오일</strong>
+            <span class="price"><b>18,000원</b><del>22,000원</del></span>
+          </a>
+        </li>
+        <li class="item">
+          <a href="product-04.html">
+            <span class="thumb"><img src="images/02-products/item-04.jpg" alt="누드 트레이스 립 펜슬" width="600" height="600" loading="lazy"><span class="badges"><em class="badge new">NEW</em></span></span>
+            <span class="cat">LIP · Nude Brown</span>
+            <strong class="name">Nude Trace<br>누드 트레이스 립 펜슬</strong>
+            <span class="price"><b>14,000원</b></span>
+          </a>
+        </li>
+        <li class="item">
+          <a href="product-05.html">
+            <span class="thumb"><img src="images/02-products/item-05.jpg" alt="클라우드 스킨 쿠션" width="600" height="600" loading="lazy"><span class="badges"><em class="badge sale">16%</em></span></span>
+            <span class="cat">FACE · Soft Beige</span>
+            <strong class="name">Cloud Cushion<br>클라우드 스킨 쿠션</strong>
+            <span class="price"><b>32,000원</b><del>38,000원</del></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="f-top">
+      <div><a class="logo" href="index.html">COPINI</a><p>매일의 얼굴에 스며드는 차분한 컬러.<br>코피니 뷰티 컬렉션.</p></div>
+      <div><h4>SHOP</h4><ul><li><a href="products-lip.html">Lip</a></li><li><a href="products-face.html">Face</a></li><li><a href="products-cheek.html">Cheek</a></li><li><a href="products-eye.html">Eye</a></li></ul></div>
+      <div><h4>COMMUNITY</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="review.html">상품후기</a></li><li><a href="qna.html">상품문의</a></li><li><a href="faq.html">자주 묻는 질문</a></li></ul></div>
+      <div><h4>CUSTOMER CENTER</h4><p class="tel">0000-0000</p><p>평일 10:00 - 17:00 (점심 12:00 - 13:00)<br>주말·공휴일 휴무</p></div>
+    </div>
+    <div class="f-bottom">
+      <p>상호 COPINI · 대표 000 · 사업자등록번호 000-00-00000 · 통신판매업 제0000호<br>주소 (입력) · 이용약관 · <strong>개인정보처리방침</strong><br>© COPINI. All rights reserved.</p>
+      <div class="sns"><a href="#" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="유튜브"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="카카오톡"><i class="fa-solid fa-comment"></i></a></div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button'),panels=document.querySelectorAll('.panel');
+  tabs.forEach(function(t,i){t.onclick=function(){tabs.forEach(function(x,j){x.classList.toggle('on',i===j);panels[j].classList.toggle('on',i===j)})}});
+  var q=document.querySelector('.qty input'),total=document.querySelector('.total b'),unit=+total.getAttribute('data-unit');
+  document.querySelectorAll('.qty button').forEach(function(b){b.onclick=function(){q.value=Math.max(1,+q.value+(+b.getAttribute('data-step')));total.textContent=(unit*q.value).toLocaleString('en-US')+'원'}});
+})();
+</script>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(){document.querySelector('.gnb').classList.toggle('open')});
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

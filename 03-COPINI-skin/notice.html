@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지사항 | COPINI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  /* ===== 색상 : 여기만 바꾸면 전체 적용 ===== */
+  --main:#111111;      /* 메인색: 글자·푸터 */
+  --sub:#ffeef2;       /* 서브색: 연한 면 */
+  --point:#d9577c;     /* 포인트색: 버튼·가격·배지·링크호버 */
+  --bg:#ffffff;        /* 배경색 */
+  --surface:#ffffff;
+  --muted:#77706f;
+  --line:#ececec;
+  --tile:#f6f4f3;      /* 상품 타일 */
+  /* ===== 간격 ===== */
+  --section-space:120px;  /* 섹션별 간격 */
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:40px; --space-xl:64px;
+  --gutter:32px;          /* 좌우 여백 */
+  --container:1500px;
+  /* ===== 글자 크기(계층) ===== */
+  --fs-hero:54px; --fs-h1:40px; --fs-h2:28px; --fs-h3:22px; --fs-body:15px; --fs-small:13px; --fs-tiny:11px;
+  /* ===== 두께 ===== */
+  --fw-light:300; --fw-regular:400; --fw-medium:600; --fw-bold:700;
+  /* ===== 모서리 ===== */
+  --radius:8px;
+  --font-ko:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;
+  --font-en:'Archivo','Pretendard Variable',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--main);font:var(--fw-regular) var(--fs-body)/1.65 var(--font-ko);word-break:keep-all}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--point)}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.container{max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+.en{font-family:var(--font-en)}
+.blind{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* header */
+.topbar{background:var(--point);color:#fff;text-align:center;font-size:var(--fs-small);padding:var(--space-xs)}
+.header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.header .container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:var(--space-sm)}
+.logo{grid-column:2;font:var(--fw-medium) 34px/1 var(--font-en);letter-spacing:.2em;padding-left:.2em}
+.gnb{grid-column:1;grid-row:1;display:flex;gap:var(--space-md);font:var(--fw-medium) var(--fs-small) var(--font-ko);letter-spacing:.06em;white-space:nowrap}
+.util{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:var(--space-md);align-items:center;font-size:var(--fs-small)}
+.util i{font-size:17px}
+.menu-btn{display:none;background:none;border:0;font-size:20px;justify-self:start}
+/* footer */
+.footer{background:var(--main);color:#cfc3be;margin-top:var(--section-space);padding:var(--space-xl) 0 var(--space-lg);font-size:var(--fs-small)}
+.footer a:hover{color:#fff}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:var(--space-lg);padding-bottom:var(--space-lg);border-bottom:1px solid rgba(255,255,255,.14)}
+.footer h4{color:#fff;font-weight:var(--fw-medium);margin-bottom:var(--space-sm);letter-spacing:.08em}
+.footer .logo{display:block;color:#fff;margin-bottom:var(--space-sm)}
+.footer .tel{font:var(--fw-medium) var(--fs-h2) var(--font-en);color:#fff}
+.f-bottom{padding-top:var(--space-md);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm)}
+.sns{display:flex;gap:var(--space-md);font-size:18px}
+/* common */
+.section{margin-top:var(--section-space)}
+.sec-head{text-align:center;margin-bottom:var(--space-lg)}
+.sec-head h2{font:var(--fw-medium) var(--fs-h2)/1.2 var(--font-en)}
+.sec-head p{color:var(--muted);font-size:var(--fs-small);margin-top:var(--space-xs)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--space-lg);border:1px solid var(--main);border-radius:var(--radius);background:transparent;font-weight:var(--fw-medium);transition:.25s}
+.btn:hover{border-color:var(--point);color:var(--point)}
+.btn-point{background:var(--point);border-color:var(--point);color:#fff}
+.btn-point:hover{color:#fff;filter:brightness(.9)}
+.btn-sm{min-height:36px;padding:0 var(--space-sm);font-size:var(--fs-small)}
+.more{text-align:center;margin-top:var(--space-lg)}
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl) var(--space-md)}
+.item a{display:block}
+.thumb{display:block;position:relative;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:var(--sub)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item a:hover img{transform:scale(1.04)}
+.badges{position:absolute;left:12px;top:12px;display:flex;gap:4px}
+.badge{font-style:normal;font-size:var(--fs-tiny);font-weight:var(--fw-bold);padding:2px 8px;border-radius:var(--radius)}
+.badge.new{background:var(--surface);color:var(--point)}
+.badge.sale{background:var(--point);color:#fff}
+.cat{display:block;margin-top:var(--space-sm);font-size:var(--fs-tiny);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:var(--fw-medium);margin:4px 0}
+.price b{color:var(--point);font-weight:var(--fw-bold);margin-right:var(--space-xs)}
+.price del{color:var(--muted);font-size:var(--fs-small)}
+/* sub page */
+.page{padding-top:var(--space-xl)}
+.page-title{text-align:center;font:var(--fw-medium) var(--fs-h1)/1.2 var(--font-en);margin-bottom:var(--space-sm)}
+.crumb{text-align:center;color:var(--muted);font-size:var(--fs-small);margin-bottom:var(--space-lg)}
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--main);background:var(--surface)}
+.tbl th,.tbl td{padding:var(--space-sm) var(--space-xs);border-bottom:1px solid var(--line);text-align:center}
+.tbl th{font-weight:var(--fw-medium);font-size:var(--fs-small);background:var(--sub)}
+.tbl td.left{text-align:left}
+.field{width:100%;height:50px;padding:0 var(--space-sm);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+textarea.field{height:260px;padding:var(--space-sm);resize:vertical}
+.paging{display:flex;justify-content:center;gap:var(--space-xs);margin-top:var(--space-xl)}
+.paging a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--radius)}
+.paging a.on{background:var(--point);border-color:var(--point);color:#fff}
+/* motion */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1100px){
+  :root{--section-space:80px;--fs-hero:44px;--fs-h1:34px;--fs-h2:30px;--gutter:20px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .menu-btn{display:block;grid-column:1;grid-row:1}
+  .gnb{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:var(--space-md);border-bottom:1px solid var(--line)}
+  .gnb.open{display:flex}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  :root{--section-space:60px;--fs-hero:30px;--fs-h1:28px;--fs-h2:26px;--fs-body:14px;--gutter:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) 10px}
+  .header .container{height:64px}
+  .logo{font-size:25px}
+  .util{gap:var(--space-sm)}
+  .util .hide-m{display:none}
+}
+
+/* ===== COPINI 레퍼런스 스타일 ===== */
+.header{position:sticky;top:0;background:rgba(255,255,255,.94);border:0;padding:6px 20px;z-index:50}
+.header .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 var(--space-md);border-radius:var(--radius)}
+.gnb,.util{font:var(--fw-bold) 12px var(--font-en);letter-spacing:0;gap:var(--space-lg)}
+.logo{font:900 24px/1 var(--font-en);font-stretch:125%;letter-spacing:-.01em;padding:0}
+.page{max-width:calc(var(--container) + var(--gutter)*2)}
+.page-title{text-align:left;font:800 var(--fs-h1)/1.15 var(--font-en);text-transform:uppercase;margin-bottom:var(--space-xs)}
+.crumb{text-align:left;font-size:var(--fs-tiny)}
+.sec-head{text-align:left}
+.sec-head h2{font:800 var(--fs-h2)/1.2 var(--font-en);text-transform:uppercase}
+.thumb{background:var(--tile)}
+.badges{left:auto;right:12px}
+.badge,.badge.new,.badge.sale{background:var(--point);color:#fff;padding:3px 12px;border-radius:var(--radius)}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--space-xs);padding:var(--space-sm) 4px 0;align-content:start}
+.name{margin:0;font-size:var(--fs-small)}
+.price{text-align:right;display:flex;flex-direction:column}
+.price b{margin:0}
+.meta{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;align-items:center}
+.cat{margin:0}
+.stars{font-size:var(--fs-tiny);letter-spacing:1px}
+.dots{grid-column:1/-1;display:flex;gap:5px;margin-top:4px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.footer{background:var(--sub);color:var(--main)}
+.footer h4,.footer .logo,.footer .tel,.footer a:hover{color:var(--main)}
+.footer a:hover{color:var(--point)}
+.f-top{border-color:rgba(0,0,0,.1)}
+.footer .logo{font-size:40px;margin-bottom:var(--space-md)}
+@media (max-width:1100px){.gnb{background:#fff;gap:var(--space-md)}}
+@media (max-width:700px){.header{padding:4px 6px}.header .bar{padding:0 10px;height:52px}.logo{font-size:19px}.info{grid-template-columns:1fr}.price{text-align:left;flex-direction:row;gap:6px;flex-wrap:wrap}}
+
+.b-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-lg)}
+.b-tabs a{padding:8px 20px;border:1px solid var(--line);border-radius:var(--radius);font-size:var(--fs-small)}
+.b-tabs a.on{background:var(--point);border-color:var(--point);color:#fff}
+.b-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md)}
+.search{display:flex;gap:var(--space-xs)}.search .field{height:36px;width:220px}
+.board img{width:56px;border-radius:var(--radius);display:inline-block;vertical-align:middle;margin-right:var(--space-sm)}
+details{border-bottom:1px solid var(--line);padding:var(--space-md) 0}
+summary{cursor:pointer;font-weight:var(--fw-medium)}
+details p{background:var(--sub);border-radius:var(--radius);padding:var(--space-md);margin-top:var(--space-sm)}
+.view h2{font-size:var(--fs-h3);border-top:2px solid var(--main);padding:var(--space-md) 0 var(--space-xs)}
+.view .meta{color:var(--muted);font-size:var(--fs-small);border-bottom:1px solid var(--line);padding-bottom:var(--space-sm)}
+.view .body{padding:var(--space-xl) 0;border-bottom:1px solid var(--line)}
+.write{display:grid;gap:var(--space-sm);max-width:900px;margin:0 auto}
+@media (max-width:700px){.board .opt{display:none}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<header class="header">
+  <div class="bar">
+    <button class="menu-btn" type="button" aria-label="메뉴 열기"><i class="fa-solid fa-bars"></i></button>
+    <nav class="gnb">
+      <a href="products.html">SHOP</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="notice.html">JOURNAL</a>
+      <a href="qna.html">CONTACT</a>
+    </nav>
+    <a class="logo" href="index.html">COPINI</a>
+    <div class="util">
+      <a class="hide-m" href="login.html">LOGIN</a>
+      <a class="hide-m" href="products.html">SEARCH</a>
+      <a href="cart.html">CART (0)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container page">
+    <h1 class="page-title">Notice</h1>
+    <p class="crumb">HOME &gt; 공지사항</p>
+    <nav class="b-tabs"><a href="notice.html" class="on">공지사항</a><a href="review.html">상품후기</a><a href="qna.html">상품문의</a><a href="faq.html">FAQ</a></nav>
+    <table class="tbl board">
+      <thead><tr><th class="opt">번호</th><th>제목</th><th class="opt">작성자</th><th>작성일</th></tr></thead>
+      <tbody>
+        <tr><td class="opt">5</td><td class="left"><a href="board-view.html">배송 안내</a></td><td class="opt">COPINI</td><td>2026.11.28</td></tr>
+        <tr><td class="opt">4</td><td class="left"><a href="board-view.html">교환 및 반품 안내</a></td><td class="opt">COPINI</td><td>2026.11.25</td></tr>
+        <tr><td class="opt">3</td><td class="left"><a href="board-view.html">회원 혜택 안내</a></td><td class="opt">COPINI</td><td>2026.11.22</td></tr>
+        <tr><td class="opt">2</td><td class="left"><a href="board-view.html">개인정보처리방침 개정 안내</a></td><td class="opt">COPINI</td><td>2026.11.19</td></tr>
+        <tr><td class="opt">1</td><td class="left"><a href="board-view.html">고객센터 운영시간 안내</a></td><td class="opt">COPINI</td><td>2026.11.16</td></tr>
+      </tbody>
+    </table>
+    <div class="b-foot"><div class="search"><input class="field" type="search" aria-label="검색어"><button type="button" class="btn btn-sm">검색</button></div><a class="btn btn-sm btn-point" href="board-write.html">글쓰기</a></div>
+    <nav class="paging"><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a></nav>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="f-top">
+      <div><a class="logo" href="index.html">COPINI</a><p>매일의 얼굴에 스며드는 차분한 컬러.<br>코피니 뷰티 컬렉션.</p></div>
+      <div><h4>SHOP</h4><ul><li><a href="products-lip.html">Lip</a></li><li><a href="products-face.html">Face</a></li><li><a href="products-cheek.html">Cheek</a></li><li><a href="products-eye.html">Eye</a></li></ul></div>
+      <div><h4>COMMUNITY</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="review.html">상품후기</a></li><li><a href="qna.html">상품문의</a></li><li><a href="faq.html">자주 묻는 질문</a></li></ul></div>
+      <div><h4>CUSTOMER CENTER</h4><p class="tel">0000-0000</p><p>평일 10:00 - 17:00 (점심 12:00 - 13:00)<br>주말·공휴일 휴무</p></div>
+    </div>
+    <div class="f-bottom">
+      <p>상호 COPINI · 대표 000 · 사업자등록번호 000-00-00000 · 통신판매업 제0000호<br>주소 (입력) · 이용약관 · <strong>개인정보처리방침</strong><br>© COPINI. All rights reserved.</p>
+      <div class="sns"><a href="#" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="유튜브"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="카카오톡"><i class="fa-solid fa-comment"></i></a></div>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(){document.querySelector('.gnb').classList.toggle('open')});
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
