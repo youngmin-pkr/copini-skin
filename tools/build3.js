@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const base = require('path').join(__dirname, '..').replace(/\/g, '/');
+const base = require('path').join(__dirname, '..');
 const out = base + '/03-COPINI-skin';
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(base + '/01-COPINI', out + '/images', { recursive: true });
